@@ -169,3 +169,39 @@ a.canal:hover{border-color:var(--borda)}
 .caso .tags li{font:500 12px/1 var(--f-mono);border:1px solid var(--linha);border-radius:999px;padding:7px 11px;color:var(--texto)}
 .caso a.ver{font-weight:600;font-size:15px;color:var(--aqua)}
 @media(max-width:1020px){.casos{grid-template-columns:1fr}}
+
+/* movimento: so CSS, sem JavaScript; desligado para quem pede menos movimento */
+@media (prefers-reduced-motion:no-preference){
+  /* brilho que deriva atras do simbolo */
+  .hero{position:relative;overflow:hidden}
+  .hero .wrap{position:relative;z-index:1}
+  .hero::before{content:"";position:absolute;right:-8%;top:-22%;width:min(62vw,720px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(139,109,255,.26) 0%,rgba(139,109,255,.08) 38%,transparent 66%);animation:deriva 16s ease-in-out infinite alternate;pointer-events:none}
+  @keyframes deriva{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6%,8%,0) scale(1.12)}}
+  /* simbolo flutuando de leve */
+  .hero .arte img{animation:flutua 9s ease-in-out infinite}
+  @keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  /* linha em degrade com brilho que corre */
+  .linha-grad{background:linear-gradient(90deg,var(--violeta) 0%,var(--violeta) 30%,var(--aqua) 50%,var(--violeta) 70%,var(--violeta) 100%);background-size:200% 100%;animation:corre 7s linear infinite}
+  @keyframes corre{from{background-position:0 0}to{background-position:-200% 0}}
+  /* cartoes: elevam e acendem a borda */
+  .frente,.sinal,.caso,.modo{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .frente:hover,.sinal:hover,.caso:hover,.modo:hover{transform:translateY(-4px);box-shadow:0 14px 34px -18px rgba(139,109,255,.55)}
+  .frente,.caso{border:1px solid transparent}
+  .frente:hover,.caso:hover{border-color:var(--violeta)}
+  .frente svg{transition:transform .3s ease}
+  .frente:hover svg{transform:scale(1.08) rotate(-3deg)}
+  .caso img{transition:transform .6s ease}
+  .caso:hover img{transform:scale(1.04)}
+  .caso{overflow:hidden}
+  /* o primeiro ponto do metodo pulsa */
+  .passo:first-child .no span{animation:pulsa 2.6s ease-in-out infinite}
+  @keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(139,109,255,.55)}50%{box-shadow:0 0 0 9px rgba(139,109,255,0)}}
+  /* o ponto dos sinais respira */
+  .sinal i{animation:pulsa 3.2s ease-in-out infinite}
+  /* revelacao ao rolar (navegadores que suportam linha do tempo de rolagem; nos demais, o conteudo ja aparece) */
+  @supports (animation-timeline:view()){
+    .sinal,.frente,.passo,.caso,.modo,.cab,.fecho{animation:revela linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+    @keyframes revela{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  }
+}
