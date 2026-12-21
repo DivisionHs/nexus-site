@@ -216,7 +216,7 @@
         </div>
         <div class="campo">
           <label for="f-whats">WhatsApp</label>
-          <input id="f-whats" name="whatsapp" type="tel" autocomplete="tel" placeholder="(11) 90000-0000" maxlength="30">
+          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" pattern="[0-9 ()+\-]{8,20}" title="Telefone com DDD, por exemplo (11) 91234-5678" maxlength="16">
         </div>
         <div class="campo cheio">
           <label for="f-need">O que você precisa</label>
@@ -291,5 +291,6 @@
   </div>
 </footer>
 
+<script src="js/mascara-telefone.js" defer></script>
 </body>
 </html>

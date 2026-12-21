@@ -1,6 +1,6 @@
 # Site da Nexus Intelligence, versão 1.0
 
-Site estático de uma página, em português. HTML e CSS puros, sem JavaScript, sem cookies, sem rastreador e sem chamadas externas (as fontes são locais).
+Site estático de uma página, em português. HTML e CSS puros, com um único script opcional de 20 linhas (máscara do campo de WhatsApp do formulário, que funciona sem ele), sem cookies, sem rastreador e sem chamadas externas, exceto o envio do formulário de contratação ao serviço Web3Forms (as fontes são locais).
 
 - `index.html`: a página.
 - `css/style.css` e `css/fontes.css`: estilo e fontes (Sora, Inter e JetBrains Mono, licença OFL).
