@@ -1,0 +1,23 @@
+/* Primeira tela: pontos soltos caem no núcleo e saem em grade. */
+.hero{position:relative;text-align:center;margin-top:calc(-1 * var(--topo));padding-top:var(--topo);overflow:hidden;
+  background:radial-gradient(90% 55% at 50% 68%,rgba(91,63,214,.34),transparent 70%),radial-gradient(60% 40% at 50% -5%,rgba(139,109,255,.18),transparent 70%)}
+#campo{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.abre{position:relative;padding-top:40px;display:flex;flex-direction:column;align-items:center;gap:20px;pointer-events:none}
+.abre .acoes{pointer-events:auto;justify-content:center}
+h1{font-size:clamp(36px,5.6vw,74px);line-height:1.06;text-shadow:0 0 30px rgba(10,11,30,.9)}
+h1 span{display:block}
+.abre p{color:#C9CCE0;font-size:18px;max-width:44ch;text-shadow:0 0 16px var(--noite)}
+.nucleo{height:270px;pointer-events:none}
+.grade{height:104px;pointer-events:none}
+.rodape-hero{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:20px 0 28px;font-size:14px;color:var(--apoio);text-align:left}
+#pausa{position:relative;border:1px solid var(--borda);border-radius:999px;min-height:40px;padding:0 16px;color:var(--texto);font-size:13px;flex:none}
+#pausa:hover{border-color:var(--lilas)}
+#pausa::after{content:'';position:absolute;inset:-3px 0}
+
+@media (max-width:900px){.abre{padding-top:8px}}
+@media (max-width:760px){
+  .abre{gap:16px}
+  .abre p{font-size:16px}
+  .nucleo{height:260px}
+  .grade{height:80px}
+}

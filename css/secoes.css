@@ -1,0 +1,77 @@
+/* Seções de leitura: sinais, método, trabalhos, contratar, sobre e contato. */
+.secao{padding:96px 0;border-top:1px solid var(--fio-forte)}
+.secao h2{font-size:clamp(28px,3.4vw,46px);line-height:1.14}
+.secao h3{font-size:22px;line-height:1.3}
+.cab{display:grid;gap:14px;margin-bottom:56px}
+.cab p{color:var(--apoio)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:0;padding:0;font:500 12px/1.6 var(--dado);color:var(--apoio)}
+.tags li{display:flex;align-items:center;gap:7px}
+.tags li::before{content:'';width:6px;height:6px;border-radius:22%;background:var(--violeta)}
+
+/* sinais: um desenho por sintoma, na mesma linguagem do método */
+.problema{display:grid;grid-template-columns:6fr 7fr;grid-template-rows:auto 1fr;gap:32px 80px;align-items:start}
+.sinais{grid-column:2;grid-row:1 / span 2;list-style:none;margin:0;padding:0}
+.sinais li{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid var(--linha);font-size:19px;line-height:1.5}
+.sinais li:first-child{padding-top:0}
+.sinais svg{width:100%;height:auto}
+.fecho{grid-column:1;grid-row:2;padding-left:22px;border-left:2px solid var(--aqua);font:500 22px/1.45 var(--titulo);letter-spacing:-.01em;max-width:26ch}
+
+/* sobre */
+.sobre{display:grid;grid-template-columns:6fr 7fr;gap:32px 80px;align-items:start}
+
+/* método: sequência de verdade, desenhada da desordem à ordem */
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;list-style:none;margin:0;padding:0}
+.passos li{display:grid;gap:14px;align-content:start}
+.passos svg{width:100%;max-width:240px;height:auto}
+.passos .marco{display:flex;align-items:center;gap:10px;font:500 14px/1.4 var(--corpo);color:var(--lilas)}
+.passos .marco i{font:500 11px/1 var(--dado);font-style:normal;width:21px;height:21px;border-radius:22%;display:grid;place-items:center;background:var(--aqua);color:var(--noite);flex:none}
+.passos .marco::after{content:'';flex:1;height:1px;background:var(--fio)}
+.passos li:last-child .marco::after{display:none}
+.passos p{color:var(--apoio);font-size:15.5px}
+
+/* trabalhos: um em destaque e dois lado a lado */
+.obra{display:grid;gap:22px;align-content:start}
+.obra figure{margin:0;display:grid;gap:8px}
+.obra figure img{width:100%;height:auto;border:1px solid var(--fio);border-radius:16px;background:var(--painel)}
+.obra .texto{display:grid;gap:14px;justify-items:start;align-content:start}
+.obra .texto p{color:var(--apoio)}
+.obra.destaque{grid-template-columns:7fr 5fr;gap:48px;align-items:center;margin-bottom:64px}
+.obra.destaque h3{font-size:clamp(28px,3vw,36px)}
+.obras{display:grid;grid-template-columns:1fr 1fr;gap:56px 48px}
+.ver{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px}
+
+/* contratar: dois formatos separados por um fio, depois o pedido */
+.modos{display:grid;grid-template-columns:1fr 1fr}
+.modos>div{display:grid;gap:14px;align-content:start;padding-right:48px}
+.modos>div+div{padding:0 0 0 48px;border-left:1px solid var(--fio)}
+.modos svg{width:240px;max-width:100%;height:auto}
+.modos p{color:var(--apoio)}
+.nota{margin-top:40px;color:var(--apoio)}
+
+.sobre .frase{font:600 clamp(22px,2.6vw,30px)/1.35 var(--titulo);letter-spacing:-.02em;margin-bottom:18px}
+.sobre .frase+p{font-size:18px;color:var(--apoio)}
+
+/* bloco final: pedido de proposta e canais, no mesmo brilho do topo */
+.contato{background:radial-gradient(60% 70% at 50% 100%,rgba(91,63,214,.34),transparent 70%)}
+.canais{display:grid;gap:12px;list-style:none;margin:16px 0 0;padding:0}
+.canal{display:grid;gap:2px;min-height:64px;align-content:center;padding:12px 22px;border-radius:22px;border:1px solid var(--borda);background:#100F2C;color:var(--texto);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.canal:hover{border-color:var(--lilas);box-shadow:0 0 26px rgba(139,109,255,.65)}
+.canal span{font-size:13px;color:var(--apoio)}
+.canal strong{font:600 17px/1.3 var(--titulo)}
+
+@media (max-width:900px){
+  .obra.destaque,.obras,.sobre{grid-template-columns:1fr}
+  .problema{grid-template-columns:1fr;grid-template-rows:none}
+  .sinais,.fecho{grid-column:1;grid-row:auto}
+  .obra.destaque{gap:22px}
+  .passos{grid-template-columns:1fr 1fr;gap:40px 28px}
+  .modos{grid-template-columns:1fr;gap:36px}
+  .modos>div{padding:0}
+  .modos>div+div{padding:36px 0 0;border-left:0;border-top:1px solid var(--fio)}
+}
+@media (max-width:760px){
+  .secao{padding:64px 0}
+  .cab{margin-bottom:36px}
+  .sinais li{grid-template-columns:84px 1fr;gap:16px;font-size:17px}
+}
+@media (max-width:560px){.passos{grid-template-columns:1fr}}

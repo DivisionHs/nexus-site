@@ -1,12 +1,25 @@
-# Site da Nexus Intelligence, versão 1.0
+# Site da Nexus Intelligence, versão 2.0
 
-Site estático de uma página, em português. HTML e CSS puros, com um único script opcional de 20 linhas (máscara do campo de WhatsApp do formulário, que funciona sem ele), sem cookies, sem rastreador e sem chamadas externas, exceto o envio do formulário de contratação ao serviço Web3Forms (as fontes são locais).
+Site estático em português: uma página e a de agradecimento. HTML, CSS e JavaScript puros, sem instalar nada, sem cookies, sem rastreador e sem chamadas externas, exceto o envio do formulário ao Web3Forms (as fontes são locais).
 
-- `index.html`: a página.
-- `css/style.css` e `css/fontes.css`: estilo e fontes (Sora, Inter e JetBrains Mono, licença OFL).
-- `assets/`: SVGs da marca, favicon, ícone de iOS e imagem de compartilhamento.
-- `build/`: fontes dos PNGs (`og-image.html`, `icone.html`, `apple.html`). Os PNGs foram gerados com o Edge em modo headless.
+## Como abrir
+Servir esta pasta por HTTP, por exemplo `python -m http.server 8766`, e abrir http://localhost:8766/.
 
-Regras: seguem o brand book 1.1 (base Noite, texto em cor chapada, gradiente só no símbolo e em uma linha fina, sem travessão, sem promessa de IA, sem nome de cliente).
+## Arquivos
+- `index.html`: topo, tecnologias, sinais, método, trabalhos, como contratar, sobre e o bloco final com o pedido de proposta, WhatsApp e LinkedIn.
+- `obrigado.html`: destino do formulário (não indexada).
+- `css/`: `fontes`, `base` (cores, cabeçalho, botões, rodapé), `menu`, `topo`, `tecnologias`, `secoes`, `formulario` e `obrigado`.
+- `js/base.js`: preferências da tela e escolha de item. `menu.js`: menu Serviços. `servicos.js`: cenas em 3D do menu. `topo.js`: animação da primeira tela. `tecnologias.js` e `icones.js`: rede de ferramentas. `pausa.js`: estado único de pausa. `cabecalho.js`: cabeçalho fixo depois da primeira tela. `pedido.js`: do menu para o formulário. `mascara-telefone.js`: campo de WhatsApp.
+- `assets/`: marca, favicon, imagem de compartilhamento e imagens de exemplo dos trabalhos.
+- `build/`: fontes dos PNGs (`og-image.html`, `icone.html`, `apple.html`), gerados com o Edge em modo headless.
 
-Pendências: canais de contato (LinkedIn, e-mail, WhatsApp), seção Trabalhos (vazia de propósito), foto no Sobre (opcional), e, depois que o endereço final existir: `og:url`, `og:image`, `canonical`, `sitemap.xml` e JSON-LD com a URL.
+## Comportamento
+- Pausar (no topo ou no cabeçalho fixo) para tudo o que se mexe sozinho. Com movimento reduzido, tudo fica parado.
+- As animações param fora da tela e com a aba escondida.
+- Sem JavaScript, o conteúdo, os serviços e o formulário continuam disponíveis.
+- No menu Serviços, clique ou Enter leva ao formulário com o serviço escolhido. No toque, o campo é preenchido sem rolar a página.
+
+## Pendências
+- E-mail do domínio e foto no Sobre.
+- Depois do endereço final: `og:url`, `og:image`, `canonical`, `sitemap.xml`, JSON-LD e o `redirect` do formulário.
+- Manual de marca 1.2 para cobrir brilho, cenas em 3D e ícones animados.

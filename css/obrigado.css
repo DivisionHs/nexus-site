@@ -1,0 +1,14 @@
+/* Página de agradecimento: a linguagem do topo, parada. */
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;display:grid;align-items:center;text-align:center;padding:40px 0 72px;
+  background:radial-gradient(60% 60% at 50% 40%,rgba(91,63,214,.34),transparent 70%)}
+main .wrap{display:grid;justify-items:center;gap:20px}
+main img{width:200px;height:auto}
+h1{font-size:clamp(32px,4.6vw,56px);line-height:1.1}
+main p{color:var(--apoio);font-size:18px;max-width:48ch}
+main .acoes{justify-content:center;margin-top:8px}
+@media (max-width:900px){
+  :root{--topo:76px}
+  .topo>.wrap{display:flex}
+}
+@media (max-width:760px){:root{--topo:68px}}

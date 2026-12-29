@@ -27,173 +27,260 @@
 <link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fontes.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/topo.css">
+<link rel="stylesheet" href="css/tecnologias.css">
+<link rel="stylesheet" href="css/secoes.css">
+<link rel="stylesheet" href="css/formulario.css">
+<noscript><style>
+.vaga{height:auto}.topo>.wrap{display:flex;flex-wrap:wrap;height:auto;padding-block:16px}.topo [data-menu]{order:2;width:100%}.srv-btn,.cena3d,.ico,.nucleo,.grade,#pausa{display:none}
+.srv{position:static;visibility:visible;opacity:1;transform:none;max-height:none}.blocos button{display:flex}.com-js{display:none}.hero{margin-top:0;padding:0 0 40px}
+@media (max-width:900px){.elos{order:1;width:100%;justify-content:space-between}}
+</style></noscript>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
+<div class="vaga">
 <header class="topo">
   <div class="wrap">
-    <a class="marca" href="#topo" aria-label="Nexus Intelligence, início"><img src="assets/logo-horizontal-animado.svg" alt="Nexus Intelligence" width="143" height="38"></a>
-    <nav class="menu" aria-label="Principal">
-      <a class="l" href="#frentes">Frentes</a>
-      <a class="l" href="#metodo">Método</a>
-      <a class="l" href="#trabalhos">Trabalhos</a>
-      <a class="l" href="#contratar">Contratar</a>
-      <a class="l" href="#sobre">Sobre</a>
-      <a class="btn p sm" href="#contato">Falar comigo</a>
-    </nav>
-  </div>
-</header>
-
-<main id="conteudo">
-
-<section class="hero" id="topo">
-  <div class="wrap">
-    <div class="txt">
-      <span class="rot">Governança · Automação · Engenharia de dados · BI</span>
-      <h1>Dados em ordem, decisão com confiança.</h1>
-      <p class="lead">Eu organizo, confiro e documento os dados da sua empresa. Quem constrói é quem atende.</p>
-      <div class="acoes">
-        <a class="btn p" href="#contato">Falar comigo</a>
-        <a class="btn s" href="#metodo">Ver como eu trabalho</a>
+    <a class="marca" href="#conteudo" aria-label="Nexus Intelligence, início"><img src="assets/logo-horizontal-escuro.svg" alt="Nexus Intelligence" width="135" height="36"></a>
+    <div data-menu>
+      <button class="srv-btn" type="button" data-menu-btn aria-controls="painel-srv">Serviços <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <div class="srv" id="painel-srv" data-menu-painel>
+        <div class="blocos" data-escolha-menu>
+          <button type="button" disabled data-item="gov" data-need="Governança de dados">
+            <span class="cena3d" aria-hidden="true"><canvas data-cena="gov"></canvas></span>
+            <b>Governança de dados</b><span>Regras, origem e dono de cada número.</span>
+            <small>Regras de negócio documentadas. Cadastros com dono e histórico.</small>
+          </button>
+          <button type="button" disabled data-item="aut" data-need="Automação">
+            <span class="cena3d" aria-hidden="true"><canvas data-cena="aut"></canvas></span>
+            <b>Automação</b><span>Rotinas que rodam sozinhas e avisam quando falham.</span>
+            <small>O que é manual vira rotina. Conferência automática dos números.</small>
+          </button>
+          <button type="button" disabled data-item="eng" data-need="Engenharia de dados">
+            <span class="cena3d" aria-hidden="true"><canvas data-cena="eng"></canvas></span>
+            <b>Engenharia de dados</b><span>Fluxo organizado da origem ao relatório.</span>
+            <small>Do arquivo bruto a um lugar confiável. Carga em nuvem com histórico.</small>
+          </button>
+          <button type="button" disabled data-item="bi" data-need="BI e painéis">
+            <span class="cena3d" aria-hidden="true"><canvas data-cena="bi"></canvas></span>
+            <b>BI</b><span>Painéis que a diretoria consegue conferir.</span>
+            <small>Modelagem e Power BI rápidos, para diretoria e gerência decidirem.</small>
+          </button>
+        </div>
       </div>
     </div>
-    <div class="arte">
-      <img src="assets/simbolo-animado.svg" alt="Símbolo da Nexus: círculos soltos convergem para um ponto central e saem como quadrados alinhados" width="400" height="400">
+    <nav class="elos" aria-label="Seções">
+      <a class="elo" href="#tecnologias">Tecnologias</a>
+      <a class="elo" href="#trabalhos">Trabalhos</a>
+      <a class="elo" href="#contratar">Contratar</a>
+      <a class="elo" href="#sobre">Sobre</a>
+    </nav>
+    <button type="button" class="pausa-mini" data-pausa aria-label="Pausar animação" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path class="i-pausa" d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/><path class="i-toca" d="M3 2l9 5-9 5z" fill="currentColor"/></svg></button>
+    <a class="btn p" href="#contato">Falar comigo</a>
+  </div>
+</header>
+</div>
+
+<main id="conteudo">
+<section class="hero" id="hero">
+  <canvas id="campo" aria-hidden="true"></canvas>
+  <p class="so-leitor">Animação: pontos soltos convergem para um ponto central e saem como quadrados alinhados.</p>
+  <div class="wrap abre">
+    <h1><span>Dados em ordem,</span> <span>decisão com confiança.</span></h1>
+    <p>Eu organizo, confiro e documento os dados da sua empresa. Quem constrói é quem atende.</p>
+    <div class="acoes"><a class="btn p" href="#contato">Falar comigo</a><a class="btn s" href="#tecnologias">Ver o que eu uso</a></div>
+  </div>
+  <div class="nucleo" id="nucleo"></div>
+  <div class="grade" id="grade"></div>
+  <div class="wrap rodape-hero">
+    <button type="button" id="pausa" data-pausa>Pausar animação</button>
+  </div>
+</section>
+
+<section class="tec" id="tecnologias">
+  <div class="wrap">
+    <h2>Tudo passa pelo mesmo ponto</h2>
+    <p class="intro">O dado é preparado e guardado, passa pelo ponto de conferência e segue para a nuvem e os painéis.<span class="com-js"> Escolha uma ferramenta para ver o que ela faz.</span></p>
+    <div class="rede" id="rede">
+      <svg class="raios" id="raios" aria-hidden="true"></svg>
+      <div class="lado esq">
+        <div class="area" data-area data-etapa="1" data-nome-etapa="Preparo"><h3><i>1</i>Preparo</h3><button type="button" disabled data-item="powerquery" aria-pressed="false"><span>Power Query</span><canvas class="ico" data-icone="powerquery" aria-hidden="true"></canvas></button><button type="button" disabled data-item="python" aria-pressed="false"><span>Python</span><canvas class="ico" data-icone="python" aria-hidden="true"></canvas></button></div>
+        <div class="area" data-area data-etapa="2" data-nome-etapa="Banco de dados"><h3><i>2</i>Banco de dados</h3><button type="button" disabled data-item="sql" aria-pressed="false"><span>SQL</span><canvas class="ico" data-icone="sql" aria-hidden="true"></canvas></button><button type="button" disabled data-item="postgresql" aria-pressed="false"><span>PostgreSQL</span><canvas class="ico" data-icone="postgresql" aria-hidden="true"></canvas></button><button type="button" disabled data-item="supabase" aria-pressed="false"><span>Supabase</span><canvas class="ico" data-icone="supabase" aria-hidden="true"></canvas></button></div>
+      </div>
+      <div class="meio">
+        <div class="ponto" id="ponto" aria-hidden="true"><i></i></div>
+        <div class="ficha" data-ficha aria-live="polite">
+          <canvas class="ico grande" id="grande" aria-hidden="true"></canvas>
+          <div>
+            <h3 data-nome>Power BI</h3>
+            <p data-serve>Painéis que a diretoria abre, filtra e confere.</p>
+            <p class="passo">Etapa <span data-passo>4</span> de 4: <span data-passo-nome>Painéis</span></p>
+            <span class="exemplo">Exemplo</span>
+            <pre class="codigo" data-codigo>Painel: Vendas
+Filtro: Região = Sul
+Atualizado: todo dia, 06:00</pre>
+          </div>
+        </div>
+      </div>
+      <div class="lado dir">
+        <div class="area" data-area data-etapa="3" data-nome-etapa="Nuvem"><h3><i>3</i>Nuvem</h3><button type="button" disabled data-item="azure" aria-pressed="false"><span>Azure</span><canvas class="ico" data-icone="azure" aria-hidden="true"></canvas></button></div>
+        <div class="area" data-area data-etapa="4" data-nome-etapa="Painéis"><h3><i>4</i>Painéis</h3><button type="button" disabled data-item="powerbi" aria-pressed="true"><span>Power BI</span><canvas class="ico" data-icone="powerbi" aria-hidden="true"></canvas></button><button type="button" disabled data-item="dax" aria-pressed="false"><span>DAX</span><canvas class="ico" data-icone="dax" aria-hidden="true"></canvas></button></div>
+      </div>
     </div>
   </div>
 </section>
-<hr class="linha-grad">
 
-<section id="problema">
-  <div class="wrap">
-    <div class="cab">
-      <span class="rot">O ponto de partida</span>
-      <h2>Você reconhece algum destes sinais?</h2>
-    </div>
-    <div class="sinais">
-      <div class="sinal"><i aria-hidden="true"></i><p>O relatório demora e ninguém sabe dizer de onde vem cada número.</p></div>
-      <div class="sinal"><i aria-hidden="true"></i><p>Cada área tem a sua própria versão do mesmo indicador.</p></div>
-      <div class="sinal"><i aria-hidden="true"></i><p>Planilhas que só uma pessoa entende e que quebram quando ela sai.</p></div>
-      <div class="sinal"><i aria-hidden="true"></i><p>Atualização manual todo mês, com o risco de erro que isso traz.</p></div>
-    </div>
+<section class="secao" id="problema">
+  <div class="wrap problema">
+    <h2>Você reconhece algum destes sinais?</h2>
+    <ul class="sinais">
+      <li>
+        <svg viewBox="0 0 120 72" aria-hidden="true"><path d="M70 36C48 36 42 14 22 14" fill="none" stroke="#3B2F86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/><path d="M70 36H24" fill="none" stroke="#3B2F86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/><path d="M70 36C48 36 42 58 22 58" fill="none" stroke="#3B2F86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/><circle cx="14" cy="14" r="8" fill="none" stroke="#8B6DFF" stroke-width="2"/><circle cx="14" cy="36" r="9" fill="none" stroke="#8B6DFF" stroke-width="2"/><circle cx="14" cy="58" r="7" fill="none" stroke="#8B6DFF" stroke-width="2"/><text x="14" y="40.5" text-anchor="middle" font-size="13" font-weight="600" fill="#B9A8FF">?</text><rect x="70" y="18" width="46" height="36" rx="6" fill="#110F2E" stroke="#646A9A"/><text x="93" y="42" text-anchor="middle" font-size="15" font-weight="600" fill="#F4F5FA">128</text></svg>
+        <p>O relatório demora e ninguém sabe dizer de onde vem cada número.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 72" aria-hidden="true"><rect x="2" y="12" width="48" height="48" rx="6" fill="#110F2E" stroke="#646A9A"/><rect x="12" y="21" width="28" height="4" rx="3" fill="#646A9A"/><text x="26" y="47" text-anchor="middle" font-size="15" font-weight="600" fill="#F4F5FA">128</text><rect x="70" y="12" width="48" height="48" rx="6" fill="#110F2E" stroke="#646A9A"/><rect x="80" y="21" width="28" height="4" rx="3" fill="#646A9A"/><text x="94" y="47" text-anchor="middle" font-size="15" font-weight="600" fill="#22D8E8">141</text><path d="M54 32H66" fill="none" stroke="#FF4FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 40H66" fill="none" stroke="#FF4FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 26L56 46" fill="none" stroke="#FF4FB8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p>Cada área tem a sua própria versão do mesmo indicador.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 72" aria-hidden="true"><rect x="6" y="10" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="6" y="28" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="6" y="46" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="24" y="10" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="24" y="28" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="24" y="46" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="42" y="10" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="42" y="28" width="14" height="14" rx="3" fill="none" stroke="#F2B84B" stroke-width="2" stroke-dasharray="4 3"/><rect x="42" y="46" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="60" y="10" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="60" y="28" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="60" y="46" width="14" height="14" rx="3" fill="none" stroke="#F2B84B" stroke-width="2" stroke-dasharray="4 3"/><circle cx="104" cy="24" r="8" fill="#B9A8FF"/><path d="M92 50H114M107 43L114 50L107 57" fill="none" stroke="#B9A8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p>Planilhas que só uma pessoa entende e que quebram quando ela sai.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 120 72" aria-hidden="true"><path d="M38 24A24 20 0 0 1 82 20" fill="none" stroke="#8B6DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 9V20H71" fill="none" stroke="#8B6DFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="44" width="20" height="20" rx="4" fill="#8B6DFF"/><rect x="35" y="44" width="20" height="20" rx="4" fill="#8B6DFF"/><rect x="64" y="44" width="20" height="20" rx="4" fill="none" stroke="#F2B84B" stroke-width="2"/><rect x="93" y="44" width="20" height="20" rx="4" fill="#8B6DFF"/><path d="M74 49V55" fill="none" stroke="#F2B84B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="74" cy="59.5" r="1.4" fill="#F2B84B"/></svg>
+        <p>Atualização manual todo mês, com o risco de erro que isso traz.</p>
+      </li>
+    </ul>
     <p class="fecho">É aí que eu entro: arrumar a casa dos dados antes de construir o painel.</p>
   </div>
 </section>
-<hr class="fio">
 
-<section id="frentes">
+<section class="secao" id="metodo">
   <div class="wrap">
     <div class="cab">
-      <span class="rot">Frentes</span>
-      <h2>Quatro frentes, um mesmo cuidado</h2>
-      <p>Cada uma resolve uma parte do caminho entre o dado bruto e a decisão.</p>
-    </div>
-    <div class="frentes">
-      <article class="frente">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#8B6DFF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="5" r="1.6" fill="#8B6DFF"/><circle cx="3.5" cy="12" r="1.9" fill="#8B6DFF"/><circle cx="4.5" cy="19" r="1.6" fill="#8B6DFF"/><path d="M5.6 5C9 5 9 12 12 12M5.4 12H9M6.1 19C9 19 9 12 12 12"/><circle cx="12" cy="12" r="2.6"/><path d="M14.6 12H19"/><rect x="18.6" y="10.2" width="3.6" height="3.6" rx=".8" fill="#22D8E8" stroke="none"/></svg>
-        <h3>Governança de dados</h3>
-        <p>Regras, origem e dono de cada número.</p>
-        <ul><li>Regras de negócio documentadas</li><li>Cadastros e planilhas de apoio com dono e histórico</li></ul>
-      </article>
-      <article class="frente">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#8B6DFF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="12" r="2" fill="#8B6DFF"/><path d="M6 12H9"/><circle cx="12" cy="12" r="2.6"/><path d="M14.6 12H17"/><rect x="17" y="9.5" width="5" height="5" rx="1.1" fill="#22D8E8" stroke="none"/><path d="M12 9.4C12 5.5 9 4.4 7 5M12 14.6C12 18.5 15 19.6 17 19"/></svg>
-        <h3>Automação</h3>
-        <p>Rotinas que rodam sozinhas e avisam quando falham.</p>
-        <ul><li>O que hoje é manual vira rotina</li><li>Conferência automática dos números</li></ul>
-      </article>
-      <article class="frente">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#8B6DFF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="5" r="1.8" fill="#8B6DFF"/><path d="M6 5H20"/><circle cx="4" cy="12" r="1.8" fill="#8B6DFF"/><path d="M6 12H20"/><circle cx="4" cy="19" r="1.8" fill="#8B6DFF"/><path d="M6 19H20"/><rect x="17.2" y="9.2" width="5" height="5.6" rx="1.1" fill="#22D8E8" stroke="none"/></svg>
-        <h3>Engenharia de dados</h3>
-        <p>Fluxo organizado da origem ao relatório.</p>
-        <ul><li>Pipelines do arquivo bruto a um lugar confiável</li><li>Carga em nuvem com histórico</li></ul>
-      </article>
-      <article class="frente">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#8B6DFF" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5H21"/><rect x="5" y="12" width="3.6" height="6" rx=".9" fill="#8B6DFF" stroke="none"/><rect x="10.2" y="8" width="3.6" height="10" rx=".9" fill="#22D8E8" stroke="none"/><rect x="15.4" y="4" width="3.6" height="14" rx=".9" fill="#8B6DFF" stroke="none"/></svg>
-        <h3>BI</h3>
-        <p>Painéis que a diretoria consegue conferir.</p>
-        <ul><li>Modelagem e Power BI rápidos</li><li>Para diretoria e gerência decidirem</li></ul>
-      </article>
-    </div>
-  </div>
-</section>
-<hr class="fio">
-
-<section id="metodo">
-  <div class="wrap">
-    <div class="cab">
-      <span class="rot">Método</span>
       <h2>Entender primeiro, construir depois</h2>
-      <p>Eu prefiro dado conferido a painel bonito. Por isso o trabalho segue sempre a mesma ordem.</p>
+      <p>O trabalho segue sempre a mesma ordem.</p>
     </div>
-    <ol class="passos" style="list-style:none;margin:0;padding:0">
-      <li class="passo"><div class="no"><span></span></div><span class="n">01 · MAPEAR</span><h3>Entender a regra</h3><p>Descubro as regras de negócio e de onde vem cada número, antes de abrir qualquer ferramenta.</p></li>
-      <li class="passo"><div class="no"><span></span></div><span class="n">02 · ORGANIZAR</span><h3>Uma versão só</h3><p>Padronizo cadastros e indicadores para todas as áreas olharem o mesmo número.</p></li>
-      <li class="passo"><div class="no"><span></span></div><span class="n">03 · CONSTRUIR E CONFERIR</span><h3>Provar o resultado</h3><p>Construo a solução e confiro o resultado contra a origem, linha por linha quando preciso.</p></li>
-      <li class="passo"><div class="no"><span></span></div><span class="n">04 · DOCUMENTAR</span><h3>Dado em ordem</h3><p>Entrego documentado, para a sua empresa não depender de uma pessoa só.</p></li>
+    <ol class="passos">
+      <li>
+        <svg viewBox="0 0 240 96" aria-hidden="true"><circle cx="14" cy="22" r="8" fill="#8B6DFF"/><circle cx="52" cy="70" r="5" fill="#8B6DFF"/><circle cx="78" cy="28" r="11" fill="#8B6DFF"/><circle cx="112" cy="76" r="7" fill="#8B6DFF"/><circle cx="128" cy="16" r="4" fill="#8B6DFF"/><circle cx="160" cy="52" r="9" fill="#8B6DFF"/><circle cx="196" cy="24" r="6" fill="#8B6DFF"/><circle cx="214" cy="72" r="10" fill="#8B6DFF"/><circle cx="34" cy="48" r="4" fill="#B9A8FF"/><circle cx="186" cy="80" r="4" fill="#B9A8FF"/></svg>
+        <span class="marco"><i>1</i>Mapear</span>
+        <h3>Entender a regra</h3>
+        <p>Descubro as regras de negócio e de onde vem cada número, antes de abrir qualquer ferramenta.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 240 96" aria-hidden="true"><path d="M14 16C70 16 90 48 140 48" fill="none" stroke="#3B2F86" stroke-width="2" stroke-linecap="round"/><path d="M14 48H140" fill="none" stroke="#3B2F86" stroke-width="2" stroke-linecap="round"/><path d="M14 80C70 80 90 48 140 48" fill="none" stroke="#3B2F86" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="16" r="6" fill="#8B6DFF"/><circle cx="14" cy="48" r="9" fill="#8B6DFF"/><circle cx="14" cy="80" r="5" fill="#8B6DFF"/><circle cx="162" cy="48" r="20" fill="none" stroke="#8B6DFF" stroke-width="5"/><circle cx="162" cy="48" r="7" fill="#F4F5FA"/></svg>
+        <span class="marco"><i>2</i>Organizar</span>
+        <h3>Uma versão só</h3>
+        <p>Padronizo cadastros e indicadores para todas as áreas olharem o mesmo número.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 240 96" aria-hidden="true"><path d="M10 48H64" fill="none" stroke="#3B2F86" stroke-width="2" stroke-linecap="round"/><circle cx="90" cy="48" r="24" fill="none" stroke="#8B6DFF" stroke-width="5"/><path d="M79 49l8 8 15-17" fill="none" stroke="#F4F5FA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="90" cy="24" r="4.5" fill="#FF4FB8"/><path d="M116 48H146" fill="none" stroke="#3B2F86" stroke-width="2" stroke-linecap="round"/><rect x="152" y="41" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="178" y="41" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="204" y="41" width="14" height="14" rx="3" fill="#22D8E8"/><circle cx="10" cy="48" r="5" fill="#8B6DFF"/></svg>
+        <span class="marco"><i>3</i>Construir e conferir</span>
+        <h3>Provar o resultado</h3>
+        <p>Construo a solução e confiro o resultado contra a origem, linha por linha quando preciso.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 240 96" aria-hidden="true"><rect x="14" y="12" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="14" y="41" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="14" y="70" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="40" y="12" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="40" y="41" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="40" y="70" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="66" y="12" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="66" y="41" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="66" y="70" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="92" y="12" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="92" y="41" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="92" y="70" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="118" y="12" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="118" y="41" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="118" y="70" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="144" y="12" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="144" y="41" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="144" y="70" width="14" height="14" rx="3" fill="#8B6DFF"/><rect x="170" y="12" width="14" height="14" rx="3" fill="#22D8E8"/><rect x="170" y="41" width="14" height="14" rx="3" fill="#22D8E8"/><rect x="170" y="70" width="14" height="14" rx="3" fill="#22D8E8"/><rect x="196" y="12" width="14" height="14" rx="3" fill="#22D8E8"/><rect x="196" y="41" width="14" height="14" rx="3" fill="#22D8E8"/><rect x="196" y="70" width="14" height="14" rx="3" fill="#22D8E8"/></svg>
+        <span class="marco"><i>4</i>Documentar</span>
+        <h3>Dado em ordem</h3>
+        <p>Entrego a solução documentada.</p>
+      </li>
     </ol>
   </div>
 </section>
-<hr class="fio">
 
-<section id="trabalhos">
+<section class="secao" id="trabalhos">
   <div class="wrap">
     <div class="cab">
-      <span class="rot">Trabalhos</span>
       <h2>O que eu já fiz</h2>
       <p>Projetos reais e de portfólio, com dados anonimizados ou de exemplo.</p>
     </div>
-    <div class="casos">
-      <article class="caso">
-        <img src="assets/trabalhos/stratix-hub.svg" alt="Stratix Hub: engenharia de dados de ponta a ponta" width="1280" height="280" loading="lazy">
-        <div class="corpo">
-          <h3>Stratix Hub</h3>
-          <p>Ecossistema de dados de ponta a ponta: ingestão automatizada, camadas bronze, silver e gold, enriquecimento em lotes e painéis em Power BI. Mais de mil anúncios por rodada, com integridade de join e cobertura de 100% do modelo de referência em CPU, GPU e RAM.</p>
-          <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>SQL</li><li>Power BI</li></ul>
-          <a class="ver" href="https://github.com/DivisionHs/Stratix-Hub" rel="noopener">Ver o projeto no GitHub</a>
-        </div>
-      </article>
-      <article class="caso">
-        <img src="assets/trabalhos/lotus.svg" alt="Lotus Conveniência: BI de vendas e finanças para varejo" width="1280" height="280" loading="lazy">
-        <div class="corpo">
-          <h3>Lotus Conveniência</h3>
-          <p>BI de vendas e finanças para varejo de conveniência: do arquivo bruto ao dashboard, com consolidação incremental, anonimização dos dados e modelo em esquema estrela. Margem, ticket médio e sazonalidade sobre mais de R$ 1 milhão de faturamento.</p>
+    <article class="obra destaque">
+      <figure>
+          <img src="assets/trabalhos/stratix-hub.svg" alt="Desenho de um fluxo de dados: pontos soltos passam por um ponto central, por três camadas e chegam a um painel" width="640" height="400" loading="lazy">
+          <figcaption class="exemplo">Imagem de exemplo</figcaption>
+        </figure>
+      <div class="texto">
+        <h3>Stratix Hub</h3>
+        <p>Reunir mais de mil anúncios por rodada e deixar o dado pronto para análise, sem coleta manual. A entrada é automática, o dado passa pelas camadas bronze, silver e gold, é enriquecido em lotes e chega a painéis em Power BI.</p>
+        <ul class="tags"><li>Python</li><li>PostgreSQL</li><li>SQL</li><li>Power BI</li></ul>
+        <a class="ver" href="https://github.com/DivisionHs/Stratix-Hub" rel="noopener">Ver o projeto no GitHub</a>
+      </div>
+    </article>
+    <div class="obras">
+      <article class="obra">
+        <figure>
+          <img src="assets/trabalhos/vendas-conveniencia.svg" alt="Desenho de um painel com três indicadores, barras por mês, uma linha de margem e um anel de participação" width="640" height="400" loading="lazy">
+          <figcaption class="exemplo">Imagem de exemplo</figcaption>
+        </figure>
+        <div class="texto">
+          <h3>Vendas e finanças de uma loja de conveniência</h3>
+          <p>Sair de arquivos brutos e acompanhar margem, ticket médio e sazonalidade no mesmo painel. Os dados de vendas e finanças são consolidados a cada nova carga e anonimizados.</p>
           <ul class="tags"><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Python</li></ul>
-          <a class="ver" href="https://github.com/DivisionHs/lotus-conveniencia-sales-analytics" rel="noopener">Ver o projeto no GitHub</a>
         </div>
       </article>
-      <article class="caso">
-        <img src="assets/trabalhos/jhow-men.svg" alt="Barbearia Jhow Men: ociosidade, capacidade e retenção de clientes" width="1280" height="280" loading="lazy">
-        <div class="corpo">
-          <h3>Barbearia Jhow Men</h3>
-          <p>Consultoria analítica para uma barbearia: ociosidade operacional, capacidade por turno e régua de churn para ações de retenção, com contato unificado por cliente e dados mascarados para publicação.</p>
-          <ul class="tags"><li>Power BI</li><li>DAX</li><li>Star Schema</li><li>Python</li></ul>
-          <a class="ver" href="https://github.com/DivisionHs/barbearia-jhow-men-consulting" rel="noopener">Ver o projeto no GitHub</a>
+      <article class="obra">
+        <figure>
+          <img src="assets/trabalhos/ocupacao-barbearia.svg" alt="Desenho de um quadro de ocupação por dia e turno e de um grupo de clientes em que alguns se afastam" width="640" height="400" loading="lazy">
+          <figcaption class="exemplo">Imagem de exemplo</figcaption>
+        </figure>
+        <div class="texto">
+          <h3>Ocupação e retenção de clientes numa barbearia</h3>
+          <p>Horários ociosos e clientes que deixam de voltar. A análise mostra a ociosidade e a capacidade por turno e separa os clientes para ações de retenção, com um contato único por cliente e dados mascarados.</p>
+          <ul class="tags"><li>Power BI</li><li>DAX</li><li>Python</li></ul>
         </div>
       </article>
     </div>
   </div>
 </section>
-<hr class="fio">
 
-<section id="contratar">
+<section class="secao" id="contratar">
   <div class="wrap">
     <div class="cab">
-      <span class="rot">Como contratar</span>
       <h2>Projeto fechado ou acompanhamento mensal</h2>
     </div>
     <div class="modos">
-      <article class="modo"><h3>Projeto fechado</h3><p>Escopo e prazo definidos para resolver um problema específico: um painel, uma carga, uma rotina automatizada.</p></article>
-      <article class="modo"><h3>Retainer mensal</h3><p>Um número de horas por mês para evoluir e sustentar o que já existe, com entregas documentadas.</p></article>
+      <div>
+        <svg viewBox="0 0 240 40" aria-hidden="true"><path d="M14 20H214" stroke="#8B6DFF" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="20" r="9" fill="#8B6DFF"/><rect x="208" y="11" width="18" height="18" rx="4" fill="#22D8E8"/></svg>
+        <h3>Projeto fechado</h3>
+        <p>Escopo e prazo definidos para resolver um problema específico: um painel, uma carga, uma rotina automatizada.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 240 40" aria-hidden="true"><path d="M14 20H236" stroke="#3B2F86" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><g fill="#22D8E8"><rect x="6" y="11" width="18" height="18" rx="4"/><rect x="62" y="11" width="18" height="18" rx="4"/><rect x="118" y="11" width="18" height="18" rx="4"/><rect x="174" y="11" width="18" height="18" rx="4"/></g></svg>
+        <h3>Retainer mensal</h3>
+        <p>Um número de horas por mês para evoluir e sustentar o que já existe, com entregas documentadas.</p>
+      </div>
     </div>
-    <p class="nota">Não tenho preço de tabela, porque cada empresa começa de um ponto diferente. Conte o seu cenário e eu respondo com os próximos passos.</p>
+    <p class="nota">Não tenho preço de tabela, porque cada empresa começa de um ponto diferente.</p>
+  </div>
+</section>
 
+<section class="secao" id="sobre">
+  <div class="wrap duas sobre">
+    <h2>Quem está por trás</h2>
+    <div>
+      <p class="frase">Sou o Davi, analista de dados e fundador da Nexus Intelligence.</p>
+      <p>Atuo no ciclo completo do dado, do mapeamento das regras de negócio ao painel para diretoria e gerência. Prefiro dado conferido a painel bonito, e documento o que entrego, para a empresa não depender de uma pessoa só.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao contato" id="contato">
+  <div class="wrap">
     <div class="pedido" id="proposta">
-      <div class="cab" style="margin-bottom:28px">
-        <span class="rot">Peça uma proposta</span>
-        <h3>Conte o que você precisa</h3>
-        <p>Preencha o formulário e eu respondo por e-mail ou WhatsApp com os próximos passos.</p>
+      <div>
+        <h2>Peça uma proposta</h2>
+        <p>Uma mensagem curta basta. Eu respondo por e-mail ou WhatsApp com os próximos passos.</p>
+        <!-- Incluir o canal de e-mail nesta lista quando houver endereço. -->
+        <ul class="canais">
+          <li><a class="canal" href="https://www.linkedin.com/in/davi-henrick" target="_blank" rel="noopener"><span>LinkedIn</span><strong>Davi Henrick</strong></a></li>
+          <li><a class="canal" href="https://wa.me/5511991708356?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Nexus%20Intelligence." target="_blank" rel="noopener"><span>WhatsApp</span><strong>(11) 99170-8356</strong></a></li>
+        </ul>
       </div>
       <!-- Chave pública do Web3Forms (formulário de contratação). Ao ter domínio próprio, cadastrar o domínio no painel do Web3Forms e trocar o redirect. -->
       <form class="form-contrato" action="https://api.web3forms.com/submit" method="POST">
@@ -216,7 +303,7 @@
         </div>
         <div class="campo">
           <label for="f-whats">WhatsApp</label>
-          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" pattern="[0-9 ()+\-]{8,20}" title="Telefone com DDD, por exemplo (11) 91234-5678" maxlength="16">
+          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 91234-5678" pattern="[0-9 \(\)+\-]{8,20}" title="Telefone com DDD, por exemplo (11) 91234-5678" maxlength="20">
         </div>
         <div class="campo cheio">
           <label for="f-need">O que você precisa</label>
@@ -244,41 +331,8 @@
     </div>
   </div>
 </section>
-<hr class="fio">
-
-<section id="sobre">
-  <div class="wrap sobre">
-    <div class="cab" style="margin:0">
-      <span class="rot">Sobre</span>
-      <h2>Quem está por trás</h2>
-    </div>
-    <div class="txt">
-      <p>Sou o Davi, analista de dados e fundador da Nexus Intelligence.</p>
-      <p>Atuo no ciclo completo do dado, do mapeamento das regras de negócio ao painel para diretoria e gerência. Prefiro dado conferido a painel bonito, e documento o que entrego, para a empresa não depender de uma pessoa só.</p>
-      <div class="pilulas" aria-label="Tecnologias"><span>Power BI</span><span>DAX</span><span>SQL</span><span>Python</span><span>Azure</span><span>Supabase</span></div>
-    </div>
-  </div>
-</section>
-<hr class="fio">
-
-<section id="contato">
-  <div class="wrap">
-    <div class="cab">
-      <span class="rot">Contato</span>
-      <h2>Conte o seu cenário</h2>
-      <p>Uma mensagem curta basta: o que acontece hoje com os seus dados e o que você precisa decidir. Eu respondo com os próximos passos.</p>
-    </div>
-    <!-- Trocar cada canal pendente por link real quando existir: LinkedIn, e-mail do domínio, WhatsApp. -->
-    <div class="canais">
-      <a class="canal" href="https://www.linkedin.com/in/davi-henrick" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Davi Henrick</span></a>
-      <div class="canal pend"><span class="k">E-mail</span><span class="v">Disponível em breve</span></div>
-      <a class="canal" href="https://wa.me/5511991708356?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Nexus%20Intelligence." target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v">(11) 99170-8356</span></a>
-    </div>
-  </div>
-</section>
 
 </main>
-
 <footer class="rodape">
   <div class="wrap">
     <img src="assets/logo-horizontal-escuro.svg" alt="Nexus Intelligence" width="128" height="34">
@@ -291,6 +345,15 @@
   </div>
 </footer>
 
+<script src="js/base.js" defer></script>
+<script src="js/menu.js" defer></script>
+<script src="js/icones.js" defer></script>
+<script src="js/servicos.js" defer></script>
+<script src="js/topo.js" defer></script>
+<script src="js/tecnologias.js" defer></script>
+<script src="js/pausa.js" defer></script>
+<script src="js/cabecalho.js" defer></script>
+<script src="js/pedido.js" defer></script>
 <script src="js/mascara-telefone.js" defer></script>
 </body>
 </html>
